@@ -92,17 +92,24 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<link rel="manifest" href="index.manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 #rotate{display:none;position:fixed;inset:0;z-index:99;background:#2a1f2d;color:#f4f1ea;font:bold 22px sans-serif;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:24px}
-#rotate b{font-size:56px;display:block;animation:turn 2s ease-in-out infinite}
+#rotate .phone{font-size:56px;display:block;animation:turn 2s ease-in-out infinite}
+#rotate .tip{font-weight:normal;font-size:15px;opacity:.8;max-width:300px}
 @keyframes turn{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
 @media (orientation:portrait) and (pointer:coarse){#rotate{display:flex}}
 </style>
 <script>
-addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='rotate';d.innerHTML='<b>\u{1F4F1}</b>Turn your phone sideways to play';document.body.appendChild(d)});
+addEventListener('DOMContentLoaded',function(){
+var d=document.createElement('div');d.id='rotate';
+var p=document.createElement('span');p.className='phone';p.textContent='\u{1F4F1}';d.appendChild(p);
+d.appendChild(document.createTextNode('Turn your phone sideways to play'));
+if(/iPhone|iPod/.test(navigator.userAgent)&&!navigator.standalone){var t=document.createElement('div');t.className='tip';t.textContent='Tip: for full screen, tap Share, then Add to Home Screen, and play from the new icon.';d.appendChild(t);}
+document.body.appendChild(d);});
 addEventListener('touchend',function(){var e=document.documentElement;if(e.requestFullscreen&&!document.fullscreenElement){e.requestFullscreen().then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}).catch(function(){})}},{passive:true});
 </script>
 	</head>
@@ -123,7 +130,7 @@ addEventListener('touchend',function(){var e=document.documentElement;if(e.reque
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":727432,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":811444,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
