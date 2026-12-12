@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797054583|4555952';
+const CACHE_VERSION = '1797063778|1913689';
 /** @type {string} */
 const CACHE_PREFIX = 'Project Marigold-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
